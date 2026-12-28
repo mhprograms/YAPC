@@ -46,7 +46,10 @@ function love.load()
 		width = 350,
 		height = 60,
 	}
-	love.window.setMode(window.width, window.height)
+	pong = require("funcs")
+	push = require("push")
+	push:setupScreen(window.width, window.height, window.width, window.height,{resizable = true})
+	love.window.setTitle("Pong")
 	gameState = "menu"
 	soundState = "on"
 	love.graphics.setFont(love.graphics.newFont("assets/PressStart2P-Regular.ttf"))
@@ -54,7 +57,6 @@ function love.load()
 	wyPosition = 100
 	iyPosition = 300
 	nyPosition = 500
-	pong = require("funcs")
 	sound1 = love.audio.newSource("assets/paddlebounce.wav", "static")
 	sound2 = love.audio.newSource("assets/wallbounce.wav", "static")
 	sound3 = love.audio.newSource("assets/pointscore.wav", "static")
@@ -73,8 +75,15 @@ function love.update(dt)
 end
 function love.keypressed(key)
 	pong.listenToKeyboard(key)
+    if key == "f11" then
+        push:switchFullscreen()
+    end
+end
+function love.resize(width, height)
+    push:resize(width, height)
 end
 function love.draw()
+	push:start()
 	if gameState == "2player" or gameState == "cpu" or gameState == "won" then
 		love.graphics.setColor(0.22, 1.0, 0.08)
 		for i = 0, 600, 30 do
@@ -139,4 +148,5 @@ function love.draw()
 		love.graphics.printf("MEDIUM(m)", buttonSet2.x, buttonSet2.y2 + buttonSet2.height / 2 - 6, buttonSet2.width, "center")
 		love.graphics.printf("HARD(h)", buttonSet2.x, buttonSet2.y3 + buttonSet2.height / 2 - 6, buttonSet2.width, "center")	
 	end
+	push:finish()
 end

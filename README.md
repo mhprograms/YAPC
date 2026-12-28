@@ -30,6 +30,8 @@ MH Programs
 [@mhprograms](https://discord.com/users/mhprograms)
 
 ## Version History
+* 1.1
+	* feat: fullscreen and resizable windows
 * 1.0
 	* feat: difficulties
 * 0.9.2
